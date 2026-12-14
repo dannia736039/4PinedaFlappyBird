@@ -1,8 +1,8 @@
-using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameControl : MonoBehaviour {
 
@@ -10,9 +10,11 @@ public class GameControl : MonoBehaviour {
     public GameObject gameOverText;
     public bool gameOver = false;
     public float scrollSpeed = 2f;
+    private float score = 0;
+    public Text scoreText;
 
+    public object ScoreText { get; private set; }
 
-    
     void Awake ()
     {
         if (instance == null)
@@ -32,6 +34,18 @@ public class GameControl : MonoBehaviour {
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
+
+    public  void BirdScored()
+    {
+        if (gameOver)
+        {
+            return;
+        }
+        score++;
+        scoreText.text = "Score: " + score.ToString();
+    }
+
+
 
     public void BirdDied()
     {
