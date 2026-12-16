@@ -8,10 +8,10 @@ public class GameControl : MonoBehaviour {
 
     public static GameControl instance;
     public GameObject gameOverText;
+    public Text scoreText;
     public bool gameOver = false;
     public float scrollSpeed = 2f;
-    private float score = 0;
-    public Text scoreText;
+    private int score = 0;
 
     public object ScoreText { get; private set; }
 
